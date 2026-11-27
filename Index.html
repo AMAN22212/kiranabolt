@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight Line — Station 09</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game">
+
+    <canvas id="canvas" width="960" height="540"></canvas>
+
+    <!-- Home screen -->
+    <section id="home" class="screen">
+      <div class="stars"></div>
+
+      <div class="topbar">
+        <div class="logo">ML<span>.</span></div>
+        <div class="top-label">INDEPENDENT STORY GAME</div>
+        <div class="status"><span class="dot"></span> STATION ONLINE</div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">
+            <span class="line"></span>
+            NIGHT SHIFT NO. 09
+          </div>
+
+          <h1>MIDNIGHT<br><span>LINE</span></h1>
+
+          <p class="description">
+            Some trains carry passengers.<br>
+            This one carries forgotten things.
+          </p>
+
+          <button id="startBtn">
+            <span>BEGIN YOUR SHIFT</span>
+            <span class="arrow">↗</span>
+          </button>
+
+          <div class="small-note">
+            <span>W A S D</span> TO MOVE
+            <span class="divider">/</span>
+            <span>E</span> TO INTERACT
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="station-card">
+            <div class="card-top">
+              <span>PLATFORM 09</span>
+              <span>NO. 009</span>
+            </div>
+
+            <div class="card-art">
+              <div class="moon"></div>
+              <div class="building building1"></div>
+              <div class="building building2"></div>
+              <div class="building building3"></div>
+              <div class="rail"></div>
+              <div class="rail2"></div>
+              <div class="train-art">
+                <div class="train-window"></div>
+                <div class="train-window"></div>
+                <div class="train-window"></div>
+                <div class="train-light"></div>
+              </div>
+              <div class="art-fog"></div>
+            </div>
+
+            <div class="card-bottom">
+              <div>
+                <div class="muted">NEXT DEPARTURE</div>
+                <div class="departure">12:00 AM <span>∞</span></div>
+              </div>
+              <div class="destination">
+                <div class="muted">DESTINATION</div>
+                <div>UNKNOWN</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-label">
+            <span class="pulse"></span>
+            THE STATION IS WAITING
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span>AN INTERACTIVE STORY ABOUT THE THINGS WE LEAVE BEHIND</span>
+        <span>© MIDNIGHT LINE · 2026</span>
+      </div>
+    </section>
+
+    <!-- Actual game -->
+    <section id="gameScreen" class="hidden">
+      <div class="game-header">
+        <div class="game-logo">MIDNIGHT LINE <small>STATION 09</small></div>
+        <div id="gameClock">12:00 AM</div>
+      </div>
+
+      <div class="game-footer">
+        <div class="hud-card">
+          <small>YOUR TASK</small>
+          <div id="objective">Explore the station.</div>
+        </div>
+        <div class="hud-card">
+          <small>YOUR INVENTORY</small>
+          <div id="inventory">Empty</div>
+        </div>
+      </div>
+
+      <div id="prompt">PRESS E TO INTERACT</div>
+    </section>
+
+    <!-- Dialogue -->
+    <div id="dialogue" class="dialogue hidden">
+      <div id="speaker">STATION</div>
+      <div id="dialogueText"></div>
+      <div id="choices"></div>
+      <button id="continueBtn">CONTINUE →</button>
+    </div>
+
+    <!-- Ending -->
+    <section id="ending" class="screen hidden">
+      <div class="ending-content">
+        <div class="eyebrow">SHIFT COMPLETE</div>
+        <h1 id="endingTitle">END OF THE LINE</h1>
+        <p id="endingText"></p>
+        <button id="restartBtn">PLAY AGAIN ↗</button>
+      </div>
+    </section>
+
+    <div id="toast"></div>
+  </div>
+
+  <script src="Game.js"></script>
+</body>
+</html>
